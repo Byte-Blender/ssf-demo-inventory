@@ -51,7 +51,7 @@ def list_items(items: list[Item]) -> list[dict]:
 
 def low_stock(items: list[Item], threshold: int = 5) -> list[Item]:
     """Return items whose quantity is strictly below the threshold."""
-    return [item for item in items if item.quantity <= threshold]
+    return [item for item in items if item.quantity < threshold]
 
 
 def total_value(items: list[Item]) -> float:

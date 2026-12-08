@@ -59,6 +59,17 @@ def test_low_stock_excludes_well_stocked(inventory):
     assert names == {"Gadget", "Gizmo"}
 
 
+def test_low_stock_boundary():
+    # Item at threshold (5) should be excluded; item one below (4) should be included.
+    items = [
+        Item(name="AtThreshold", quantity=5, price=1.0),
+        Item(name="BelowThreshold", quantity=4, price=1.0),
+    ]
+    result = low_stock(items, threshold=5)
+    assert len(result) == 1
+    assert result[0].name == "BelowThreshold"
+
+
 def test_total_value(inventory):
     # 10*2.5 + 3*9.99 + 0*14.0 = 25.0 + 29.97 = 54.97
     assert total_value(inventory) == 54.97
